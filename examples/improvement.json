@@ -1,0 +1,301 @@
+[
+  {
+    "day": "2025-06-01",
+    "mode": "train",
+    "scores": {
+      "sports_fan": 8,
+      "entertainment_fan": 6,
+      "current_affairs_fan": 6
+    },
+    "headlines": 6,
+    "in_band": 2,
+    "loss": 2,
+    "round": 1,
+    "rate_before_after": {
+      "sports_fan/headline/away": [
+        0.5,
+        0.833
+      ],
+      "sports_fan/detail/home": [
+        0.5,
+        0.75
+      ],
+      "sports_fan/headline/home": [
+        0.5,
+        0.75
+      ],
+      "entertainment_fan/headline/home": [
+        0.5,
+        0.667
+      ],
+      "entertainment_fan/headline/away": [
+        0.5,
+        0.857
+      ],
+      "entertainment_fan/detail/away": [
+        0.5,
+        0.25
+      ],
+      "current_affairs_fan/headline/away": [
+        0.5,
+        0.8
+      ],
+      "current_affairs_fan/headline/home": [
+        0.5,
+        0.8
+      ],
+      "current_affairs_fan/detail/away": [
+        0.5,
+        0.25
+      ]
+    }
+  },
+  {
+    "day": "2025-06-02",
+    "mode": "train",
+    "scores": {
+      "sports_fan": 6,
+      "entertainment_fan": 7,
+      "current_affairs_fan": 7
+    },
+    "headlines": 6,
+    "in_band": 1,
+    "loss": 2,
+    "round": 2,
+    "rate_before_after": {
+      "sports_fan/headline/away": [
+        0.833,
+        0.889
+      ],
+      "sports_fan/headline/home": [
+        0.75,
+        0.857
+      ],
+      "sports_fan/detail/away": [
+        0.5,
+        0.25
+      ],
+      "entertainment_fan/headline/away": [
+        0.857,
+        0.917
+      ],
+      "entertainment_fan/headline/home": [
+        0.667,
+        0.75
+      ],
+      "entertainment_fan/detail/home": [
+        0.5,
+        0.667
+      ],
+      "entertainment_fan/detail/away": [
+        0.25,
+        0.2
+      ],
+      "current_affairs_fan/headline/home": [
+        0.8,
+        0.857
+      ],
+      "current_affairs_fan/headline/away": [
+        0.8,
+        0.889
+      ],
+      "current_affairs_fan/detail/home": [
+        0.5,
+        0.667
+      ],
+      "current_affairs_fan/detail/away": [
+        0.25,
+        0.2
+      ]
+    }
+  },
+  {
+    "day": "2025-06-03",
+    "mode": "train",
+    "scores": {
+      "sports_fan": 6,
+      "entertainment_fan": 6,
+      "current_affairs_fan": 6
+    },
+    "headlines": 5,
+    "in_band": 3,
+    "loss": 0,
+    "round": 3,
+    "rate_before_after": {
+      "sports_fan/headline/home": [
+        0.857,
+        0.889
+      ],
+      "sports_fan/headline/away": [
+        0.889,
+        0.917
+      ],
+      "sports_fan/detail/home": [
+        0.75,
+        0.8
+      ],
+      "sports_fan/detail/away": [
+        0.25,
+        0.167
+      ],
+      "entertainment_fan/headline/away": [
+        0.917,
+        0.938
+      ],
+      "entertainment_fan/detail/home": [
+        0.667,
+        0.75
+      ],
+      "entertainment_fan/headline/home": [
+        0.75,
+        0.8
+      ],
+      "entertainment_fan/detail/away": [
+        0.2,
+        0.143
+      ],
+      "current_affairs_fan/headline/away": [
+        0.889,
+        0.917
+      ],
+      "current_affairs_fan/headline/home": [
+        0.857,
+        0.889
+      ],
+      "current_affairs_fan/detail/home": [
+        0.667,
+        0.75
+      ],
+      "current_affairs_fan/detail/away": [
+        0.2,
+        0.143
+      ]
+    }
+  },
+  {
+    "day": "2025-06-04",
+    "mode": "train",
+    "scores": {
+      "sports_fan": 6,
+      "entertainment_fan": 6,
+      "current_affairs_fan": 6
+    },
+    "headlines": 5,
+    "in_band": 3,
+    "loss": 0,
+    "round": 4,
+    "rate_before_after": {
+      "sports_fan/headline/home": [
+        0.889,
+        0.917
+      ],
+      "sports_fan/headline/away": [
+        0.917,
+        0.929
+      ],
+      "sports_fan/detail/home": [
+        0.8,
+        0.833
+      ],
+      "sports_fan/detail/away": [
+        0.167,
+        0.125
+      ],
+      "entertainment_fan/headline/away": [
+        0.938,
+        0.95
+      ],
+      "entertainment_fan/detail/home": [
+        0.75,
+        0.8
+      ],
+      "entertainment_fan/headline/home": [
+        0.8,
+        0.833
+      ],
+      "entertainment_fan/detail/away": [
+        0.143,
+        0.111
+      ],
+      "current_affairs_fan/headline/away": [
+        0.917,
+        0.938
+      ],
+      "current_affairs_fan/headline/home": [
+        0.889,
+        0.9
+      ],
+      "current_affairs_fan/detail/home": [
+        0.75,
+        0.8
+      ],
+      "current_affairs_fan/detail/away": [
+        0.143,
+        0.111
+      ]
+    }
+  },
+  {
+    "day": "2025-06-05",
+    "mode": "train",
+    "scores": {
+      "sports_fan": 6,
+      "entertainment_fan": 6,
+      "current_affairs_fan": 6
+    },
+    "headlines": 5,
+    "in_band": 3,
+    "loss": 0,
+    "round": 5,
+    "rate_before_after": {
+      "sports_fan/headline/home": [
+        0.917,
+        0.929
+      ],
+      "sports_fan/headline/away": [
+        0.929,
+        0.941
+      ],
+      "sports_fan/detail/home": [
+        0.833,
+        0.857
+      ],
+      "sports_fan/detail/away": [
+        0.125,
+        0.1
+      ],
+      "entertainment_fan/headline/away": [
+        0.95,
+        0.957
+      ],
+      "entertainment_fan/headline/home": [
+        0.833,
+        0.875
+      ],
+      "entertainment_fan/detail/home": [
+        0.8,
+        0.833
+      ],
+      "entertainment_fan/detail/away": [
+        0.111,
+        0.091
+      ],
+      "current_affairs_fan/headline/away": [
+        0.938,
+        0.95
+      ],
+      "current_affairs_fan/headline/home": [
+        0.9,
+        0.909
+      ],
+      "current_affairs_fan/detail/home": [
+        0.8,
+        0.833
+      ],
+      "current_affairs_fan/detail/away": [
+        0.111,
+        0.091
+      ]
+    }
+  }
+]

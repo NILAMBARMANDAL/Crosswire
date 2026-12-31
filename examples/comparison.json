@@ -1,0 +1,86 @@
+{
+  "metrics": {
+    "baseline": {
+      "in_band": 5,
+      "mean_distance": 0.444
+    },
+    "final": {
+      "in_band": 9,
+      "mean_distance": 0.0
+    }
+  },
+  "days": [
+    {
+      "day": "2025-06-06",
+      "mode": "baseline",
+      "scores": {
+        "sports_fan": 6,
+        "entertainment_fan": 4,
+        "current_affairs_fan": 6
+      },
+      "headlines": 4,
+      "in_band": 2,
+      "loss": 1
+    },
+    {
+      "day": "2025-06-06",
+      "mode": "final",
+      "scores": {
+        "sports_fan": 6,
+        "entertainment_fan": 6,
+        "current_affairs_fan": 6
+      },
+      "headlines": 5,
+      "in_band": 3,
+      "loss": 0
+    },
+    {
+      "day": "2025-06-07",
+      "mode": "baseline",
+      "scores": {
+        "sports_fan": 7,
+        "entertainment_fan": 6,
+        "current_affairs_fan": 5
+      },
+      "headlines": 5,
+      "in_band": 2,
+      "loss": 1
+    },
+    {
+      "day": "2025-06-07",
+      "mode": "final",
+      "scores": {
+        "sports_fan": 6,
+        "entertainment_fan": 6,
+        "current_affairs_fan": 6
+      },
+      "headlines": 5,
+      "in_band": 3,
+      "loss": 0
+    },
+    {
+      "day": "2025-06-08",
+      "mode": "baseline",
+      "scores": {
+        "sports_fan": 6,
+        "entertainment_fan": 7,
+        "current_affairs_fan": 7
+      },
+      "headlines": 6,
+      "in_band": 1,
+      "loss": 2
+    },
+    {
+      "day": "2025-06-08",
+      "mode": "final",
+      "scores": {
+        "sports_fan": 6,
+        "entertainment_fan": 6,
+        "current_affairs_fan": 6
+      },
+      "headlines": 5,
+      "in_band": 3,
+      "loss": 0
+    }
+  ]
+}

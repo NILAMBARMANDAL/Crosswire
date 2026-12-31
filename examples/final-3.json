@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "final-3",
+  "news_date": "2025-06-08",
+  "grid": [
+    "W########",
+    "E####DOGG",
+    "L#######E",
+    "S#A#L#L#R",
+    "HALDANE#M",
+    "##B#B#V#A",
+    "#EUROPEAN",
+    "##M#U#L##",
+    "####R####"
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "5D",
+          "guess": "LABOUR"
+        },
+        {
+          "word": "8A",
+          "guess": "EUROPEAN"
+        },
+        {
+          "word": "6D",
+          "guess": "LEVEL"
+        },
+        {
+          "word": "3D",
+          "guess": "GERMAN"
+        },
+        {
+          "word": "2A",
+          "guess": "DOGG"
+        },
+        {
+          "word": "4D",
+          "guess": "ALBUM"
+        },
+        {
+          "word": "1D",
+          "guess": "NORTH"
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "5D",
+          "guess": "LABOUR"
+        },
+        {
+          "word": "8A",
+          "guess": "EUROPEAN"
+        },
+        {
+          "word": "6D",
+          "guess": "LEVEL"
+        },
+        {
+          "word": "4D",
+          "guess": "ALBUM"
+        },
+        {
+          "word": "2A",
+          "guess": "DOGG"
+        },
+        {
+          "word": "1D",
+          "guess": "WELSH"
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "5D",
+          "guess": "LABOUR"
+        },
+        {
+          "word": "8A",
+          "guess": "EUROPEAN"
+        },
+        {
+          "word": "7A",
+          "guess": "HALDANE"
+        },
+        {
+          "word": "6D",
+          "guess": "LEVEL"
+        },
+        {
+          "word": "4D",
+          "guess": "ALBUM"
+        },
+        {
+          "word": "2A",
+          "guess": "DOGG"
+        },
+        {
+          "word": "1D",
+          "guess": "NORTH"
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    }
+  ],
+  "words": [
+    {
+      "answer": "WELSH",
+      "clue": "The ___ musician spoke about heartbreak and her latest record",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘The breakup was like an amputation that saves you’: Cate Le Bon on healing from heartache and her heavy new album",
+        "url": "https://www.theguardian.com/music/2025/jun/08/cate-le-bon-interview-michelangelo-dying",
+        "published_date": "2025-06-08"
+      },
+      "id": "1D",
+      "row": 1,
+      "col": 1,
+      "direction": "down"
+    },
+    {
+      "answer": "DOGG",
+      "clue": "Snoop ___ wants to open ‘Paradise’ burger van at Celtic Park",
+      "topic": "entertainment",
+      "source": {
+        "title": "Snoop Dogg wants to open ‘Paradise’ burger van at Celtic Park",
+        "url": "https://www.theguardian.com/music/2025/jun/08/snoop-dogg-wants-to-open-paradise-burger-van-at-celtic-park",
+        "published_date": "2025-06-08"
+      },
+      "id": "2A",
+      "row": 2,
+      "col": 6,
+      "direction": "across"
+    },
+    {
+      "answer": "GERMAN",
+      "clue": "The younger brother could join Jude’s former ___ club",
+      "topic": "sports",
+      "source": {
+        "title": "Jobe Bellingham to follow in Jude’s footsteps as Sunderland agree deal with Dortmund",
+        "url": "https://www.theguardian.com/football/2025/jun/08/jobe-bellingham-sunderland-borussia-dortmund",
+        "published_date": "2025-06-08"
+      },
+      "id": "3D",
+      "row": 2,
+      "col": 9,
+      "direction": "down"
+    },
+    {
+      "answer": "ALBUM",
+      "clue": "‘The breakup was like an amputation that saves you’: Cate Le Bon on healing from heartache and her heavy new ___",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘The breakup was like an amputation that saves you’: Cate Le Bon on healing from heartache and her heavy new album",
+        "url": "https://www.theguardian.com/music/2025/jun/08/cate-le-bon-interview-michelangelo-dying",
+        "published_date": "2025-06-08"
+      },
+      "id": "4D",
+      "row": 4,
+      "col": 3,
+      "direction": "down"
+    },
+    {
+      "answer": "LABOUR",
+      "clue": "Will the North Sea oil and gas industry be ___’s next U-turn?",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Will the North Sea oil and gas industry be Labour’s next U-turn?",
+        "url": "https://www.theguardian.com/business/2025/jun/08/will-north-sea-oil-and-gas-industry-be-labour-next-u-turn",
+        "published_date": "2025-06-08"
+      },
+      "id": "5D",
+      "row": 4,
+      "col": 5,
+      "direction": "down"
+    },
+    {
+      "answer": "LEVEL",
+      "clue": "‘The ___ was insane’: Alcaraz did not stop believing in epic French Open final triumph",
+      "topic": "sports",
+      "source": {
+        "title": "‘The level was insane’: Alcaraz did not stop believing in epic French Open final triumph",
+        "url": "https://www.theguardian.com/sport/2025/jun/08/carlos-alcaraz-the-match-is-not-finished-until-he-wins-the-last-point",
+        "published_date": "2025-06-08"
+      },
+      "id": "6D",
+      "row": 4,
+      "col": 7,
+      "direction": "down"
+    },
+    {
+      "answer": "HALDANE",
+      "clue": "Former central banker Andy ___ discussed the appeal of Nigel Farage",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Farage is like a tribune for the working class, says former Bank of England economist",
+        "url": "https://www.theguardian.com/politics/2025/jun/08/nigel-farage-like-a-tribune-for-working-class-former-bank-of-england-economist-andy-haldane",
+        "published_date": "2025-06-08"
+      },
+      "id": "7A",
+      "row": 5,
+      "col": 1,
+      "direction": "across"
+    },
+    {
+      "answer": "EUROPEAN",
+      "clue": "Trump tariffs could wipe out ___ steel sector, senior industry figure says",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Trump tariffs could wipe out European steel sector, senior industry figure says",
+        "url": "https://www.theguardian.com/business/2025/jun/08/european-steel-sector-trump-tariffs-energy-costs-thyssenkrupp",
+        "published_date": "2025-06-08"
+      },
+      "id": "8A",
+      "row": 7,
+      "col": 2,
+      "direction": "across"
+    }
+  ]
+}

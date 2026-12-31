@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crosswire | The daily eight</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:20px 4%;background:#f9f7ef;color:#172c2c;font:16px/1.4 system-ui}
+header,nav,footer,.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{border-block:1px solid;padding:8px 0;font:700 12px monospace;letter-spacing:1px}
+h1{font:bold clamp(52px,9vw,94px)/1 Georgia;letter-spacing:-4px;margin:14px 0}h1 span{color:#e34b2f}
+button,select{border:1px solid #bfbfb3;border-radius:6px;background:transparent;color:inherit;font:inherit;padding:8px 12px;cursor:pointer}
+button:hover,button.on{background:#173434;color:white}nav{padding:10px 0;border-block:2px solid}
+main{display:grid;grid-template-columns:1fr 1fr;gap:5%;margin:24px 0 45px}
+#board{display:grid;grid-template-columns:repeat(9,1fr);background:#182f30;gap:1px;padding:3px;aspect-ratio:1}
+label{position:relative;background:white;min-width:0}input{position:absolute;width:100%;height:100%;border:0;background:transparent;text-align:center;color:#172c2c;font:bold clamp(16px,3vw,29px) Georgia;padding:5px 0 0;text-transform:uppercase}
+input:focus{outline:3px solid #db4826;outline-offset:-3px;background:#ffdf98}label b{font:10px monospace;position:absolute;left:2px;top:1px;pointer-events:none}
+.hot{background:#bde1da}.bad{background:#ffbca6}.good{background:#c8e6c2}#clues button{display:grid;grid-template-columns:34px 1fr;text-align:left;border:0;border-bottom:1px solid #ccc;border-radius:0;width:100%;font:16px/1.32 Georgia;padding:10px 5px}
+#clues strong{font:bold 14px monospace}h2{font:bold 24px Georgia;margin:0 0 10px}.bar{margin-top:14px}small,footer{font:12px/1.5 monospace}footer{border-top:1px solid;padding-top:12px}
+table{border-collapse:collapse;width:100%;text-align:left}td,th{border-bottom:1px solid #ccc;padding:10px 3px}section{margin:24px 0}a{color:#166457}summary{cursor:pointer;font-weight:bold;margin:12px 0}
+@media(max-width:740px){main{display:block}aside{margin-top:20px}body{padding:12px}td,th{font-size:12px}input{font-size:22px}header{font-size:10px}}
+</style>
+<header><span>THE DAILY EIGHT</span><span id="edition"></span></header>
+<h1>Crosswire<span>.</span></h1>
+<nav><div><button class="on" id="game">Play</button> <button id="lab">Agent results</button></div><select aria-label="Puzzle date"></select></nav>
+<main><div><div id="board"></div><div class="bar"><button id="check">Check</button><small id="score" aria-live="polite"></small><button id="clear">Reset</button></div></div>
+<aside><h2>Fill the missing words</h2><small>A · ACROSS &nbsp; D · DOWN</small><div id="clues"></div></aside></main>
+<section hidden><h2>Five rounds of learning</h2><p>Each fan aims for 5 or 6 correct. The creator learns which clues readers can solve from headlines alone.</p>
+<table><thead><tr><th>Round</th><th>Sports</th><th>Arts</th><th>Affairs</th><th>Headline slots</th></tr></thead><tbody></tbody></table>
+<h2 style="margin-top:28px">Frozen policy vs. baseline</h2><p id="summary"></p><h2 id="trace"></h2><div id="moves"></div><details><summary>Answers and reporting</summary><div id="sources"></div></details></section>
+<footer><span>9 × 9 &nbsp; / &nbsp; 8 ENTRIES</span><span>NEWS FROM THE GUARDIAN</span></footer>
+<script>
+const d=/*PAYLOAD*/, $=s=>document.querySelector(s), day=$('select');
+const el=(tag,root,t)=>{let x=document.createElement(tag);root.append(x);x.textContent=t;return x};
+$('#edition').textContent=d.label;
+d.puzzles.forEach(p=>el('option',day,p.news_date));
+for(let r of d.log){let tr=$('tbody').insertRow();for(let v of [r.round,...Object.values(r.scores),r.headlines])tr.insertCell().textContent=v}
+const {baseline:b,final:f}=d.results.metrics;
+$('#summary').textContent='Across three dates, '+f.in_band+' of 9 plays landed in range after learning, compared with '+b.in_band+' of 9 before. Mean distance from target changed from '+b.mean_distance+' to '+f.mean_distance+'.';
+function tab(lab){$('main').style.display=lab?'none':'';$('section').hidden=!lab;$('#lab').classList.toggle('on',lab);$('#game').classList.toggle('on',!lab)}
+$('#lab').onclick=()=>tab(true);$('#game').onclick=()=>tab(false);
+function draw(){
+ let p=d.puzzles[day.selectedIndex], letters=p.grid.join(''), boxes={},active,buttons={},board=$('#board');
+ for(let id of ['board','clues','moves','sources','score'])$('#'+id).replaceChildren();
+ let path=w=>Array.from(w.answer,(_,i)=>(w.row-1)*9+w.col-1+i*(w.direction==='down'?9:1));
+ function select(w,index){active=w;for(let [k,x] of Object.entries(boxes))x.parentNode.classList.toggle('hot',path(w).includes(+k));
+ for(let key in buttons)buttons[key].classList.toggle('on',key===w.id);
+ if(index!=null)boxes[index].focus()}
+ Array.from(letters).forEach((ch,i)=>{
+ if(ch==='#'){el('div',board,'');return}
+ let l=el('label',board,''),x=boxes[i]=el('input',l,''),choices=p.words.filter(w=>path(w).includes(i));
+ x.maxLength=1;x.autocomplete='off';x.setAttribute('aria-label','Row '+(Math.floor(i/9)+1)+' column '+(i%9+1));
+ let start=choices.find(w=>path(w)[0]===i);if(start)el('b',l,start.id.slice(0,-1));
+ x.onfocus=()=>{if(!choices.includes(active))select(choices[0]);x.select()};
+ x.onclick=()=>{if(choices.length>1)select(choices.find(w=>w!==active));x.select()};
+ x.oninput=()=>{x.value=x.value.toUpperCase().replace(/[^A-Z]/g,'');l.classList.remove('bad','good');$('#score').textContent='';
+ let a=path(active);if(x.value)boxes[a[a.indexOf(i)+1]]?.focus()};
+ x.onkeydown=e=>{if(e.key==='Backspace'&&!x.value){let a=path(active);boxes[a[a.indexOf(i)-1]]?.focus()}};
+ });
+ for(let w of p.words){let button=buttons[w.id]=el('button',$('#clues'),'');el('strong',button,w.id);el('span',button,w.clue+' ('+w.answer.length+')');button.onclick=()=>select(w,path(w)[0]);
+ let a=el('a',el('p',$('#sources'),''),w.id+' · '+w.answer+' — '+w.source.title);a.href=w.source.url;a.target='_blank';a.rel='noopener'}
+ select(p.words[0]);$('#check').onclick=()=>{for(let [k,x] of Object.entries(boxes)){x.parentNode.classList.remove('bad','good');if(x.value)x.parentNode.classList.add(x.value===letters[k]?'good':'bad')}
+ $('#score').textContent=p.words.filter(w=>path(w).every(k=>boxes[k].value===letters[k])).length+' / 8 solved'};
+ $('#trace').textContent='Player traces · '+p.news_date;
+ for(let r of p.plays){let detail=el('details',$('#moves'),'');el('summary',detail,r.persona.replaceAll('_',' ')+' · '+r.words_solved+'/8'+(r.gave_up?' · quit':''));
+ for(let m of r.attempts){let answer=p.words.find(w=>w.id===m.word).answer;el('div',detail,m.word+'   '+(m.guess||'Pass')+(answer===m.guess?' ✓':' ×'))}}
+}
+day.onchange=draw;$('#clear').onclick=draw;draw();
+</script></html>

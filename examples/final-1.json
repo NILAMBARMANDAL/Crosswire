@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "final-1",
+  "news_date": "2025-06-06",
+  "grid": [
+    "#T#######",
+    "#H##LEGAL",
+    "#E##U###I",
+    "#A##K#D#V",
+    "STORE#R#E",
+    "#R#E##E##",
+    "#E#I##A##",
+    "#S#GERMAN",
+    "###N#####"
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "3D",
+          "guess": "LIVE"
+        },
+        {
+          "word": "5A",
+          "guess": "STORE"
+        },
+        {
+          "word": "2D",
+          "guess": "LUKE"
+        },
+        {
+          "word": "4D",
+          "guess": "DREAM"
+        },
+        {
+          "word": "7A",
+          "guess": "GERMAN"
+        },
+        {
+          "word": "6D",
+          "guess": "REIGN"
+        },
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "2A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "3D",
+          "guess": "LIVE"
+        },
+        {
+          "word": "5A",
+          "guess": "STORE"
+        },
+        {
+          "word": "2D",
+          "guess": "LUKE"
+        },
+        {
+          "word": "4D",
+          "guess": "DREAM"
+        },
+        {
+          "word": "6D",
+          "guess": "REIGN"
+        },
+        {
+          "word": "1D",
+          "guess": "THEATRES"
+        },
+        {
+          "word": "2A",
+          "guess": ""
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "3D",
+          "guess": "LIVE"
+        },
+        {
+          "word": "5A",
+          "guess": "STORE"
+        },
+        {
+          "word": "2D",
+          "guess": "LUKE"
+        },
+        {
+          "word": "2A",
+          "guess": "LEGAL"
+        },
+        {
+          "word": "4D",
+          "guess": "DREAM"
+        },
+        {
+          "word": "6D",
+          "guess": "REIGN"
+        },
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    }
+  ],
+  "words": [
+    {
+      "answer": "THEATRES",
+      "clue": "The director blamed disruptive viewers for avoiding movie ___",
+      "topic": "entertainment",
+      "source": {
+        "title": "Martin Scorsese no longer watches films in cinemas due to audience bad behaviour",
+        "url": "https://www.theguardian.com/film/2025/jun/06/martin-scorsese-no-longer-watches-films-in-cinemas-due-to-audience-bad-behaviour",
+        "published_date": "2025-06-06"
+      },
+      "id": "1D",
+      "row": 1,
+      "col": 2,
+      "direction": "down"
+    },
+    {
+      "answer": "LEGAL",
+      "clue": "British judges warned against invented references in ___ work",
+      "topic": "current_affairs",
+      "source": {
+        "title": "High court tells UK lawyers to stop misuse of AI after fake case-law citations",
+        "url": "https://www.theguardian.com/technology/2025/jun/06/high-court-tells-uk-lawyers-to-urgently-stop-misuse-of-ai-in-legal-work",
+        "published_date": "2025-06-06"
+      },
+      "id": "2A",
+      "row": 2,
+      "col": 5,
+      "direction": "across"
+    },
+    {
+      "answer": "LUKE",
+      "clue": "Mark Hamill has finally ruled out a return as ___ Skywalker.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Mark Hamill has finally ruled out a return as Luke Skywalker. Can Star Wars survive without him?",
+        "url": "https://www.theguardian.com/film/2025/jun/06/mark-hamill-retires-luke-skywalker-star-wars-week-in-geek",
+        "published_date": "2025-06-06"
+      },
+      "id": "2D",
+      "row": 2,
+      "col": 5,
+      "direction": "down"
+    },
+    {
+      "answer": "LIVE",
+      "clue": "‘Allegory for the times we ___ in’: De Niro and Scorsese reunite for Casino at 30",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘Allegory for the times we live in’: De Niro and Scorsese reunite for Casino at 30",
+        "url": "https://www.theguardian.com/film/2025/jun/06/robert-de-niro-martin-scorsese-casino-tribeca",
+        "published_date": "2025-06-06"
+      },
+      "id": "3D",
+      "row": 2,
+      "col": 9,
+      "direction": "down"
+    },
+    {
+      "answer": "DREAM",
+      "clue": "Jannik Sinner sees off defiant Djokovic to set up ___ final against Alcaraz",
+      "topic": "sports",
+      "source": {
+        "title": "Jannik Sinner sees off defiant Djokovic to set up dream final against Alcaraz",
+        "url": "https://www.theguardian.com/sport/2025/jun/06/jannik-sinner-sees-off-defiant-djokovic-to-set-up-dream-final-against-alcaraz",
+        "published_date": "2025-06-06"
+      },
+      "id": "4D",
+      "row": 4,
+      "col": 7,
+      "direction": "down"
+    },
+    {
+      "answer": "STORE",
+      "clue": "Australians may soon be able to download iPhone apps from outside Apple App ___ under federal proposal",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Australians may soon be able to download iPhone apps from outside Apple App Store under federal proposal",
+        "url": "https://www.theguardian.com/technology/2025/jun/06/australians-may-soon-be-able-to-download-iphone-apps-from-outside-apple-app-store-under-government-proposal-ntwnfb",
+        "published_date": "2025-06-06"
+      },
+      "id": "5A",
+      "row": 5,
+      "col": 1,
+      "direction": "across"
+    },
+    {
+      "answer": "REIGN",
+      "clue": "Wales brush aside Liechtenstein to maintain Bellamy’s unbeaten ___",
+      "topic": "sports",
+      "source": {
+        "title": "Wales brush aside Liechtenstein to maintain Bellamy’s unbeaten reign",
+        "url": "https://www.theguardian.com/football/2025/jun/06/wales-liechtenstein-world-cup-2026-qualifying-match-report",
+        "published_date": "2025-06-06"
+      },
+      "id": "6D",
+      "row": 5,
+      "col": 4,
+      "direction": "down"
+    },
+    {
+      "answer": "GERMAN",
+      "clue": "The English club raised its offer for the ___ midfielder",
+      "topic": "sports",
+      "source": {
+        "title": "Liverpool up their bid for Bayer Leverkusen’s Florian Wirtz to £113m",
+        "url": "https://www.theguardian.com/football/2025/jun/06/liverpool-up-their-bid-for-bayer-leverkusens-florian-wirtz-to-113m",
+        "published_date": "2025-06-06"
+      },
+      "id": "7A",
+      "row": 8,
+      "col": 4,
+      "direction": "across"
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "final-2",
+  "news_date": "2025-06-07",
+  "grid": [
+    "CARD###E#",
+    "A###PLANS",
+    "P###E##G#",
+    "I#CANCELS",
+    "T###S##A#",
+    "AMERICAN#",
+    "L###O##D#",
+    "####N####",
+    "LIONS####"
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "2D",
+          "guess": "ENGLAND"
+        },
+        {
+          "word": "3A",
+          "guess": "PLANS"
+        },
+        {
+          "word": "4A",
+          "guess": "CANCELS"
+        },
+        {
+          "word": "3D",
+          "guess": "PENSIONS"
+        },
+        {
+          "word": "6A",
+          "guess": "LIONS"
+        },
+        {
+          "word": "1A",
+          "guess": "CARD"
+        },
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "5A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "2D",
+          "guess": "ENGLAND"
+        },
+        {
+          "word": "3A",
+          "guess": "PLANS"
+        },
+        {
+          "word": "4A",
+          "guess": "CANCELS"
+        },
+        {
+          "word": "5A",
+          "guess": "AMERICAN"
+        },
+        {
+          "word": "3D",
+          "guess": "PENSIONS"
+        },
+        {
+          "word": "1A",
+          "guess": "CARD"
+        },
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "6A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "2D",
+          "guess": "ENGLAND"
+        },
+        {
+          "word": "3A",
+          "guess": "PLANS"
+        },
+        {
+          "word": "4A",
+          "guess": "CANCELS"
+        },
+        {
+          "word": "3D",
+          "guess": "PENSIONS"
+        },
+        {
+          "word": "1A",
+          "guess": "CARD"
+        },
+        {
+          "word": "1D",
+          "guess": "CAPITAL"
+        },
+        {
+          "word": "5A",
+          "guess": ""
+        },
+        {
+          "word": "6A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    }
+  ],
+  "words": [
+    {
+      "answer": "CARD",
+      "clue": "John Lewis slashes points its credit ___ holders earn on purchases elsewhere",
+      "topic": "current_affairs",
+      "source": {
+        "title": "John Lewis slashes points its credit card holders earn on purchases elsewhere",
+        "url": "https://www.theguardian.com/business/2025/jun/07/john-lewis-points-credit-card-purchases",
+        "published_date": "2025-06-07"
+      },
+      "id": "1A",
+      "row": 1,
+      "col": 1,
+      "direction": "across"
+    },
+    {
+      "answer": "CAPITAL",
+      "clue": "Protesters gathered in the ___ against government spending reductions",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Thousands join anti-austerity march in London to protest against Labour’s cuts",
+        "url": "https://www.theguardian.com/business/2025/jun/07/anti-austerity-march-london-labour-starmer-cuts",
+        "published_date": "2025-06-07"
+      },
+      "id": "1D",
+      "row": 1,
+      "col": 1,
+      "direction": "down"
+    },
+    {
+      "answer": "ENGLAND",
+      "clue": "Thomas Tuchel tears into lacklustre ___: ‘I didn’t like the attitude’",
+      "topic": "sports",
+      "source": {
+        "title": "Thomas Tuchel tears into lacklustre England: ‘I didn’t like the attitude’",
+        "url": "https://www.theguardian.com/football/2025/jun/07/i-didnt-like-the-attitude-thomas-tuchel-tears-into-lacklustre-england",
+        "published_date": "2025-06-07"
+      },
+      "id": "2D",
+      "row": 1,
+      "col": 8,
+      "direction": "down"
+    },
+    {
+      "answer": "PLANS",
+      "clue": "UK ministers delay AI regulation amid ___ for more ‘comprehensive’ bill",
+      "topic": "current_affairs",
+      "source": {
+        "title": "UK ministers delay AI regulation amid plans for more ‘comprehensive’ bill",
+        "url": "https://www.theguardian.com/technology/2025/jun/07/uk-ministers-delay-ai-regulation-amid-plans-for-more-comprehensive-bill",
+        "published_date": "2025-06-07"
+      },
+      "id": "3A",
+      "row": 2,
+      "col": 5,
+      "direction": "across"
+    },
+    {
+      "answer": "PENSIONS",
+      "clue": "___ report cuts Reeves’ planned growth funds from £160bn to £11bn",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Pensions report cuts Reeves’ planned growth funds from £160bn to £11bn",
+        "url": "https://www.theguardian.com/business/2025/jun/07/pensions-report-cuts-rachel-reeves-planned-growth-funds-from-160bn-to-11bn",
+        "published_date": "2025-06-07"
+      },
+      "id": "3D",
+      "row": 2,
+      "col": 5,
+      "direction": "down"
+    },
+    {
+      "answer": "CANCELS",
+      "clue": "Rod Stewart ___ US tour dates with Glastonbury legends slot weeks away",
+      "topic": "entertainment",
+      "source": {
+        "title": "Rod Stewart cancels US tour dates with Glastonbury legends slot weeks away",
+        "url": "https://www.theguardian.com/music/2025/jun/07/rod-stewart-cancels-us-tour-dates-with-glastonbury-legends-slot-weeks-away",
+        "published_date": "2025-06-07"
+      },
+      "id": "4A",
+      "row": 4,
+      "col": 3,
+      "direction": "across"
+    },
+    {
+      "answer": "AMERICAN",
+      "clue": "The singer dropped ___ shows ahead of the festival",
+      "topic": "entertainment",
+      "source": {
+        "title": "Rod Stewart cancels US tour dates with Glastonbury legends slot weeks away",
+        "url": "https://www.theguardian.com/music/2025/jun/07/rod-stewart-cancels-us-tour-dates-with-glastonbury-legends-slot-weeks-away",
+        "published_date": "2025-06-07"
+      },
+      "id": "5A",
+      "row": 6,
+      "col": 1,
+      "direction": "across"
+    },
+    {
+      "answer": "LIONS",
+      "clue": "The Three ___ struggled in a World Cup qualifier under Tuchel",
+      "topic": "sports",
+      "source": {
+        "title": "England were dismal against minnows Andorra but it really doesn’t matter",
+        "url": "https://www.theguardian.com/football/2025/jun/07/england-andorra-thomas-tuchel-world-cup-qualifier-football",
+        "published_date": "2025-06-07"
+      },
+      "id": "6A",
+      "row": 9,
+      "col": 1,
+      "direction": "across"
+    }
+  ]
+}
