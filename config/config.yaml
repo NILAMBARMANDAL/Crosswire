@@ -1,0 +1,38 @@
+app:
+  name: Crosswire
+  version: "0.1.0"
+  environment: development
+  debug: false
+
+paths:
+  replay_data: data/replay.json
+  cache_dir: cache
+  output_dir: out
+  artifacts_dir: artifacts
+  logs_dir: logs
+
+news:
+  provider: guardian
+  timeout_seconds: 35
+  page_size: 20
+  articles_per_section: 5
+  minimum_article_length: 250
+
+  sections:
+    sports:
+      - sport
+      - football
+
+    entertainment:
+      - music
+      - film
+
+    current_affairs:
+      - business
+      - technology
+      - politics
+
+logging:
+  level: INFO
+  max_bytes: 5242880
+  backup_count: 3
