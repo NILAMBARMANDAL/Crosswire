@@ -4,8 +4,8 @@ from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from crosswire.__main__ import run
 from crosswire.config.configuration import ConfigurationManager
+from crosswire.experiment import digest, evaluate, save, verify
 from crosswire.services.pib_provider import PIBNewsProvider
 from crosswire.utils.exceptions import NewsValidationError
 from crosswire.utils.logger import get_logger
@@ -26,8 +26,8 @@ TRAINING_DATES = [
 ]
 
 EVALUATION_DATES = [
-    date(2026, 11, 25),
-    date(2026, 11, 26),
+    date(2026, 11, 27),
+    date(2026, 12, 29),
 ]
 
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -72,6 +72,17 @@ def collect_news(
     output_dir: Path,
     max_articles: int = 12,
 ) -> dict:
+
+    snapshot = output_dir / f"inputs-{max_articles}.json"
+    if snapshot.exists():
+        stored = json.loads(snapshot.read_text(encoding="utf8"))
+        data = stored["dataset"]
+        if list(data) != [d.isoformat() for d in dates] or digest(data) != stored["sha256"]:
+            raise NewsValidationError(
+                f"Snapshot mismatch. Inspect {snapshot} before running again."
+            )
+        logger.info("Replaying local articles from %s", snapshot)
+        return data
 
     dataset = {}
     summary = {}
@@ -139,6 +150,7 @@ def collect_news(
         summary_path,
     )
 
+    save(snapshot, dict(dataset=dataset, sha256=digest(dataset)))
     return dataset
 
 
@@ -217,6 +229,11 @@ def main():
         help="Maximum daily articles",
     )
 
+    parser.add_argument(
+        "--rehearse",
+        action="store_true",
+        help="Reuse the November 25/26 and December 31 development dates",
+    )
     args = parser.parse_args()
 
     if args.max_articles < 8:
@@ -227,9 +244,17 @@ def main():
     config = manager.get_config()
     params = manager.get_params()
 
-    dates = get_experiment_dates(args.submit)
+    if not args.rehearse and args.submit < date(2027, 1, 2):
+        parser.error("Before January 2 use --rehearse. January 1 is reserved for final evaluation.")
+    dates = (
+        [*TRAINING_DATES, date(2026, 11, 25), date(2026, 11, 26), date(2026, 12, 31)]
+        if args.rehearse
+        else get_experiment_dates(args.submit)
+    )
 
-    output_dir = config.paths.output_dir / f"pib-{args.submit}"
+    output_dir = config.paths.output_dir / (
+        "rehearsal" if args.rehearse else f"edition-{args.submit}"
+    )
 
     output_dir.mkdir(
         parents=True,
@@ -268,18 +293,12 @@ def main():
 
     logger.info("Starting crossword generation and learning")
 
-    run(
-        list(dataset.keys()),
-        dataset.__getitem__,
-        output_dir,
-    )
+    payload = evaluate(dataset, params, output_dir)
+    verify(output_dir)
+    from .publication import publish
 
-    logger.info("Experiment completed successfully")
-
-    print("\n" + "=" * 70)
-    print("CROSSWIRE EXPERIMENT COMPLETED")
-    print("=" * 70)
-    print("Results directory:", output_dir)
+    publish(output_dir, payload, args.rehearse)
+    print("Results:", output_dir.resolve())
 
 
 if __name__ == "__main__":

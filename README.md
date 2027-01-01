@@ -1,79 +1,88 @@
-# Crosswire
+# Crosswire · The Daily Eight
 
-**One daily news crossword, three readers, five rounds of adaptation.**
+**Can a crossword creator learn when to stop making a puzzle easier?**
 
-Can an editor keep a sports fan, an entertainment fan and a current affairs reader within five or six correct answers each? Crosswire learns from guesses and quits. The editor changes which board it picks. The players stay fixed.
+Eight clues fit one connected 9 × 9 grid. Three simulated readers try the same puzzle. The creator aims for five or six correct answers **per reader**. Eight correct can be as far from the target as three.
 
-[Playable replay](examples/play.html) · [One-page analysis](examples/Crosswire-note.pdf) · [Round log](examples/improvement.json) · [Paired evaluation](examples/comparison.json)
+## Run a rehearsal
 
-Download the HTML and open it locally to play. No server, GPU, LLM or network is needed for the replay.
-
-## Quick start
-
-From the project root in PowerShell with Python 3.11 or 3.12, run
+Use Python 3.11 and uv from the repository root. The first run needs internet access to India's Press Information Bureau (PIB). No API key is required.
 
 ```powershell
-python -m crosswire
-python -m unittest discover -s tests -v
-python check_puzzle.py out/demo/final-1.json out/demo/final-2.json out/demo/final-3.json
-Start-Process .\out\demo\play.html
+uv sync --locked
+uv run python -m pytest
+uv run python -m crosswire.edition --rehearse
+Start-Process .\out\rehearsal\play.html
 ```
 
-The first command runs all five updates and three evaluation dates. Select an entry to type, click a crossing to change direction and use **Agent results** for the trace. A seed derived from each news date fixes the board sample within a Python version. The included run used Python 3.12.
+If uv is installed under another Python on Windows, run `py -3.14 -m uv sync --locked --python 3.11` and use `.\.venv\Scripts\python.exe` in place of `uv run python`.
 
-## What changed in the replay
+1. **Play** a puzzle. Select a clue, type into the grid and check your answers. Switching dates keeps progress until you reload.
+2. **Learning lab** shows how each training round changed the creator's estimates. Compare the three selection rules on the same news days.
+3. **Player replay** shows where each reader succeeded, guessed incorrectly or stopped. Expand the answers to inspect the original sources.
 
-| June 2025 | Sports | Entertainment | Current affairs | Headline slots |
-|---|---:|---:|---:|---:|
-| 1 | 8 | 6 | 6 | 6 |
-| 2 | 6 | 7 | 7 | 6 |
-| 3 | 6 | 6 | 6 | 5 |
-| 4 | 6 | 6 | 6 | 5 |
-| 5 | 6 | 6 | 6 | 5 |
+The dashboard runs offline after generation. It contains the answers. The simulator receives only the permitted passages, clues, lengths, coordinates and correctness feedback.
 
-On June 6–8, the initial policy reached the target in **5 of 9** plays and the frozen policy in **9 of 9**. Mean distance outside the band fell from 0.444 to 0. These are development fixtures inspected during implementation. The policy received no evaluation updates. Scores describe this deterministic reader on short summaries. They do not establish human difficulty or predict the live score.
+## What changes after a game?
 
-## Full articles
+The creator distinguishes headline and body clues, each inside or outside a reader's specialty. Each of these twelve groups starts with a Beta(1, 1) prior. One correct guess in a new group raises its predicted success rate from 1/2 to 2/3. A subsequent miss brings it to 2/4. A clue never attempted leaves the estimate unchanged.
 
-Get a [Guardian Open Platform key](https://open-platform.theguardian.com/access/) suitable for your use. Review the provider terms before redistributing material. Enter the key in your local shell. Keep it out of code, screenshots and commits.
+For every proposed board, the creator propagates probabilities over **correct answers and consecutive misses**. A correct answer clears the streak. A reader who quits stays stopped. Two boards with similar expected scores can have different chances of landing in range.
+
+| Reader | Reads in full | Stops after consecutive misses |
+| --- | --- | ---: |
+| Sports | Sports | 3 |
+| Entertainment | Entertainment | 4 |
+| Current affairs | Current affairs | 6 |
+
+Everyone reads every headline. The fixed solver ranks possible fills by phrase alignment and confirmed crossing letters. Only the referee checks the answer. The forecast approximates the order of guesses by descending probability and treats outcomes as independent. Real crossings can invalidate both assumptions.
+
+## A controlled comparison
+
+Each day uses one date-seeded sample of up to 100 connected layouts. The editor rejects repeated passages and visible answer words. All three policies choose before any simulated play.
+
+| Policy | What determines the board |
+| --- | --- |
+| Neutral | Source and topic diversity, proper names and clue length |
+| Fixed five | Closest to five headline clues, then editorial quality |
+| Learned | Predicted distance outside 5–6, probability of missing the band and a small penalty for drifting from 5.5. The worst reader gets extra weight, plus a shared editorial penalty. |
+
+Five dates (20–24 November 2026) train the creator. The policy is frozen and fingerprinted before evaluation. The rehearsal reuses 25 November, 26 November and 31 December for development.
+
+| Development run | In range | Mean words outside target | Quits |
+| --- | ---: | ---: | ---: |
+| Neutral | 3/9 | 0.889 | 1 |
+| Fixed five | 6/9 | 0.333 | 2 |
+| Learned | 7/9 | 0.222 | 2 |
+
+One additional in-range play over the fixed rule is modest evidence. The learned policy also had more quits than neutral. Three readers share each board, so these nine observations come from just three news days. Film festival coverage is heavy and sports coverage sparse. Matching a missing word from an exact excerpt is easier for this solver than understanding a paraphrase. Human difficulty remains unmeasured.
+
+## Produce a dated edition
+
+For a 2 January 2027 submission, run this on 2 January in India. The evaluation dates are 27 November, 29 December and the calendar day before submission. Keep the final dates out of tuning.
 
 ```powershell
-$env:GUARDIAN_API_KEY = [System.Net.NetworkCredential]::new('', (Read-Host 'Guardian key' -AsSecureString)).Password
-$day = '2027-01-03'
-python -m crosswire --submit $day
-if ($LASTEXITCODE -ne 0) { throw 'Run failed' }
-python check_puzzle.py "out/$day/final-1.json" "out/$day/final-2.json" "out/$day/final-3.json"
-Start-Process "out/$day/note.html"
+uv run python -m crosswire.edition --submit 2027-01-02
+Start-Process .\out\edition-2027-01-02\play.html
 ```
 
-Use your actual IST submission date. A January 3 run trains on December 26–30 and evaluates December 31, January 1 and January 2. Future submission dates are rejected. News publication dates use the UTC date prefix returned by the publisher. For a rehearsal choose an earlier non-overlapping window, e.g. 2025-07-10. Do not tune on final dates.
+The command runs the supplied checker on all three final puzzles. After successful validation and PDF creation, the **send** subfolder contains three puzzle JSON files, improvement.json and Crosswire-note.pdf. Nothing is emailed automatically.
 
-Seven single-section requests per uncached day, 56 for a fresh run. Headlines are available to everyone. Only the reader assigned that section gets the full returned body text. Private day snapshots in cache/ allow repeat runs. A missing topic, insufficient articles or lack of a legal layout stops the run. The network adapter was tested with mocked responses. Verify access and coverage before relying on it. No invented fallback news.
+| Inspect | Evidence |
+| --- | --- |
+| news_summary.json | Publication dates, URLs, article counts and topics |
+| improvement.json | Attempts, skipped slots, before/after estimates and board choices by round |
+| policy.json | Successful and total attempts after training |
+| comparison.json | Board IDs, forecasts, settings, per-reader scores, quits and policy/input fingerprints |
+| neutral-final-*.json and fixed-final-*.json | Baseline puzzles with full traces |
 
-Print note.html to A4 or export a PDF directly with the optional dependency
+Each output directory keeps a local inputs snapshot per article cap. Repeating the same command checks the fingerprint and uses that snapshot offline. Keep out/, cache/ and credentials private. A fresh collection can differ as archives change. If coverage is insufficient the run fails rather than borrowing another day's stories.
 
-```powershell
-python -m pip install reportlab
-python export_note.py "out/$day"
-```
+## Code map
 
-## Design walkthrough
+- [News provider](crosswire/services/pib_provider.py) and [cleaner](crosswire/services/news_cleaner.py) collect dated English releases.
+- [Editor](crosswire/editor.py) scores candidate boards from the [grid search](crosswire/grid.py).
+- [Fixed player](crosswire/player.py) attempts the puzzle. [Experiment](crosswire/experiment.py) controls the training boundary and runs the checker.
+- [Publication](crosswire/publication.py) builds the interactive edition and one-page note.
 
-1. **News** — crosswire/news.py groups sport and football, music and film, and business, technology and politics. Replay data in data/replay.json pairs dated Guardian titles and URLs with original short summaries. The supplied fictional sample is only a format reference.
-2. **Creator** — crosswire/creator.py masks one eligible token from a source passage. It rejects self-disclosing clues and checks that no other clue contains a complete answer token. This format favours verifiable clues over cryptic wordplay.
-3. **Grid** — crosswire/grid.py indexes matching letters. Randomised bounded depth-first search adds perpendicular words, rejects touching runs and duplicate answers, centres the board and numbers shared starts once. A legal grid may still be missed by bounded search.
-4. **Reader** — crosswire/player.py supplies solve() with only clue IDs, cell paths, clues, permitted text and a boolean referee. The solver ranks candidate tokens by neighbouring word alignment, overlap and correct crossings. It attempts each slot once. A blank counts as a miss. Three, four or six consecutive misses stop play. No state transfers to another puzzle. The reader is isolated by its function inputs, not a security sandbox.
-5. **Learning** — for each persona and headline/detail × home/away pair, estimate success as (hits + 1) / (attempts + 2). Skips after quitting contribute nothing. The sum of predicted probabilities estimates solves. The loss is the sum of squared deviations from 5.5 plus the largest squared deviation. Secondary preferences favour names, diverse topics and distinct sources. The prediction ignores dependence between crossings and early stops. The observed score includes both.
-6. **Evaluation** — crosswire/__main__.py freezes the training state. A neutral policy and learned policy rank identical candidate sets on each new day. Only the learned puzzles are the final outputs. Both are played once. The generator never selects boards by looking at their actual play results. The supplied checker runs before writing each puzzle.
-
-## Audit a run
-
-- round-1.json through round-5.json contain training boards and moves.
-- improvement.json records scores, headline counts and the before/after probability for every updated feature. policy.json stores raw hit and attempt counts.
-- final-1.json through final-3.json are the learned boards. baseline-final-* files are for comparison only.
-- comparison.json reports scores and mean distance, defined as max(5 − score, score − 6, 0), averaged across nine plays.
-- play.html, note.html and the optional PDF are local reports. The HTML contains solutions for checking guesses. The Python agent never reads the report.
-
-## Limitations
-
-Visible passages make exact copying much easier than ordinary recall. All readers share a language and matching strategy. A headline-only reader may miss an obvious detail. Clues may be ambiguous, and direct extraction can select less interesting words. Source metadata and mechanical checks do not guarantee editorial quality. A next experiment would compare human and machine error patterns on paraphrased clues.
+The earlier `python -m crosswire` command and examples/ are a separate historical replay. Use `crosswire.edition` for PIB results and the matching note.

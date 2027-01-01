@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crosswire • The daily eight</title>
+<style>
+:root{--ink:#112f32;--green:#006451;--mint:#c5ebda;--rust:#b63d27;--rule:#c9cec4;--paper:#faf8f1}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:20px 40px 34px;max-width:1130px;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+header,nav,footer,.flex,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer,.kicker,small,th,.tag{font: bold 12px/1.45 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}
+header{padding-bottom:10px;border-bottom:1px solid var(--ink)}
+.brand{display:flex;align-items:center;gap:10px}
+.mark{display:grid;grid-template-columns:repeat(3,6px);gap:2px;transform:rotate(-12deg)}
+.mark i{background:var(--ink);height:6px}.mark i:nth-child(even){background:transparent}.mark i:nth-child(5){background:var(--rust)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.06;margin:0}
+h1{font-size:clamp(52px,7.3vw,86px);letter-spacing:-.065em;margin:12px 0 18px}
+em{color:var(--rust);font-style:normal}h2{font-size:34px;letter-spacing:-1px}h3{font-size:23px}
+button,select{color:inherit;font:inherit;cursor:pointer;background:transparent;border:1px solid var(--rule);padding:8px 14px;border-radius:5px}
+button:hover,select:hover{border-color:var(--green)}
+button:focus-visible,select:focus-visible{outline:3px solid #dc8f36}
+nav{border-block:2px solid var(--ink);padding:7px 0}
+nav button{font-weight:600;border:none}button[aria-pressed=true],.primary{background:var(--ink);color:white}
+#game{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4.5%;margin:24px 0 36px}
+#board{display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(9,1fr);background:var(--ink);aspect-ratio:1;border:3px solid var(--ink);gap:1px}
+label{position:relative;background:#fffefa;min-width:0}
+label span{position:absolute;left:6%;top:0;font:12px monospace;pointer-events:none}
+input{position:absolute;inset:0;border:0;width:100%;height:100%;font:bold clamp(18px,3vw,32px) Georgia;padding:6px 0 0;text-align:center;background:transparent;color:var(--ink);border-radius:0}
+.hot{background:var(--mint)}.wrong{box-shadow:inset 0 -4px var(--rust);background:#ffd4ba}
+input:focus{background:#ffda87;outline:2px solid var(--ink);outline-offset:-2px}
+.controls{padding:13px 0 0}.controls button{padding:7px 13px}#status{font-size:13px}
+#clues button{display:grid;grid-template-columns:34px 1fr;align-items:start;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:10px 8px;text-align:left;width:100%;font:17px/1.28 Georgia}
+#clues b{font: bold 14px monospace;padding-top:2px}
+#clues button:hover{background:var(--mint);color:var(--ink)}
+#clues button[aria-pressed=true]{background:var(--ink);color:white}
+#active{min-height:74px;background:var(--mint);padding:11px 14px;font:17px/1.36 Georgia;display:flex;align-items:center}
+aside .flex{margin:2px 0 13px}aside small{color:var(--green)}
+section{margin:28px 0}.muted{color:#456264}.kicker{color:var(--green);margin-bottom:7px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);margin:20px 0;gap:10px}
+.card{border:1px solid var(--rule);border-radius:6px;padding:17px;background:#fffefa}
+.card:last-child{background:var(--ink);color:white}
+.big{font: bold 42px Georgia;letter-spacing:-1px;margin:6px 0}
+.track{height:7px;border-radius:6px;background:#d3dcd6;overflow:hidden;margin:12px 0}
+.track div{height:100%;background:var(--green)}.card:last-child .track div{background:#9ee4c7}
+table{border-collapse:collapse;width:100%;margin:12px 0 22px;font-variant-numeric:tabular-nums}
+td,th{border-bottom:1px solid var(--rule);padding:10px 8px;text-align:center}
+td:first-child,th:first-child{text-align:left}
+.hit{background:#d9efdf;color:#075542;font-weight:bold}.miss{color:var(--rust);background:#fbe7d9}
+details{padding:11px 0;border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;font-weight:600}details p{margin:9px 0}
+a{color:var(--green)}footer{border-top:1px solid;padding:12px 0;margin-top:26px}
+[hidden]{display:none!important}.columns{display:grid;grid-template-columns:1fr 1fr;gap:38px;margin:24px 0}
+#moves small{letter-spacing:0}#moves div{margin-top:5px;font-variant-numeric:tabular-nums}
+@media(max-width:760px){body{padding:12px}#game,.columns{display:block}aside,.columns>div+div{margin-top:24px}nav{gap:5px}nav button,select{padding:8px;font-size:14px}
+.metrics{gap:4px}.card{padding:9px 6px;font-size:12px}.big{font-size:30px}small,.tag,header,footer,th{font-size:10px}
+td,th{padding:7px 3px}td{font-size:13px}input{font-size:22px}label span{font-size:10px}h2{font-size:28px}
+#active{font-size:16px}.controls{gap:6px}.controls button{font-size:13px}#clues button{font-size:16px}}
+</style>
+<header><div class="brand"><span class="mark"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>The Daily Eight</div><span id="label"></span></header>
+<div class="flex"><h1>Crosswire<em>.</em></h1><span class="kicker">9 × 9 &nbsp; / &nbsp; 8 entries</span></div>
+<nav><div><button id="play">Play</button> <button id="study">Learning lab</button> <button id="trace">Player replay</button></div><select id="date" aria-label="News date"></select></nav>
+<main id="game"><div><div id="active"></div><div id="board"></div>
+<div class="controls"><button id="check" class="primary">Check</button><span id="status" aria-live="polite"></span><button id="reset">Reset</button></div>
+</div><aside><div class="flex"><h3>Today’s clues</h3><small>A · Across &nbsp; D · Down</small></div><div id="clues"></div></aside></main>
+<section id="lab" hidden><div class="kicker">03 policies / 03 dates / 09 plays each</div>
+<h2>Does learning beat a simple rule?</h2>
+<p>Each fan aims for <b>5 or 6 solves</b>. Neutral ranks editorial quality. Fixed five favours five headline clues. Learned uses the readers’ earlier attempts to predict difficulty and early exits.</p>
+<div class="metrics"></div><div id="interpret"></div>
+<table id="results"><thead><tr><th>Date</th><th>Neutral</th><th>Fixed five</th><th>Learned</th></tr></thead><tbody></tbody></table>
+<p class="muted">Scores follow sports, entertainment and current affairs order. Distance counts words outside the target band. Each date uses the same candidate pool for all policies.</p>
+<div class="columns"><div><h3>Five training rounds</h3><table id="train"><thead><tr><th>Round</th><th>Sport</th><th>Arts</th><th>Affairs</th><th>Heads</th></tr></thead><tbody></tbody></table><small>Heads = headline clues out of eight</small></div>
+<div><h3>What changed?</h3><div id="updates"></div></div></div>
+<p class="muted">Each attempt updates one reader’s success estimate. An unattempted clue changes nothing. Counts freeze after round five. These simulated plays measure a small sample, not human difficulty.</p></section>
+<section id="replay" hidden><div class="kicker" id="trial"></div><h2>Inside the chosen puzzle</h2><p id="choice"></p>
+<div class="columns"><div><h3>Forecast vs. actual</h3><table id="pred"><thead><tr><th>Reader</th><th>Expected</th><th>Solved</th><th>Quit</th></tr></thead><tbody></tbody></table>
+<p class="muted">The editor forecasts a likely order. Each player chooses its own order and keeps confirmed letters. The forecast can be wrong.</p></div>
+<div><h3>Attempts in order</h3><div id="moves"></div></div></div>
+<details><summary>Reveal answers and source links</summary><div id="sources"></div></details></section>
+<footer><span>Source · Press Information Bureau, India</span><span>Crosswire / Nilambar Mandal</span></footer>
+<script>
+const data=/*DATA*/, $=s=>document.querySelector(s), picker=$('#date'), policies=['neutral','fixed','learned'], labels=['Neutral','Fixed five','Learned'], fans=['Sports','Entertainment','Current affairs'];
+const el=(tag,root,t='')=>{let x=document.createElement(tag);root.append(x);x.textContent=t;return x};
+const press=(node,on)=>node.setAttribute('aria-pressed',String(on));
+const day=s=>new Date(s+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+function tab(n){['play','study','trace'].forEach((v,i)=>{press($('#'+v),n===i);$('#'+['game','lab','replay'][i]).hidden=n!==i});picker.hidden=n===1}
+['play','study','trace'].forEach((v,i)=>$('#'+v).onclick=()=>tab(i));
+$('#label').textContent=data.label+'  /  PIB India';
+const saves=data.puzzles.map(p=>{el('option',picker,day(p.news_date));return {}});
+function row(id,values,mark=false){
+ let tr=$(id+' tbody').insertRow();
+ values.forEach((v,i)=>{let td=tr.insertCell();td.textContent=v;if(mark&&i>0&&i<=3)td.className=v>=5&&v<=6?'hit':'miss'})
+}
+const metrics=data.comparison.metrics;
+policies.forEach((k,i)=>{
+ let m=metrics[k],c=el('div',$('.metrics'));c.className='card';
+ el('small',c,labels[i]);el('div',c,m.in_band+'/9').className='big';el('span',c,'plays in range');
+ let bar=el('div',c);bar.className='track';el('div',bar).style.width=(100*m.in_band/9)+'%';
+ el('div',c,m.mean_distance.toFixed(3)+' mean distance');
+});
+$('#interpret').textContent='Learned vs. fixed five: '+(metrics.learned.in_band===metrics.fixed.in_band?'a tie':Math.abs(metrics.learned.in_band-metrics.fixed.in_band)+' '+(metrics.learned.in_band>metrics.fixed.in_band?'more':'fewer')+' in-range plays')+'.';
+for(let r of data.comparison.days)row('#results',[day(r.day).slice(0,-5),...policies.map(k=>Object.values(r.results[k].scores).join(' / '))]);
+for(let r of data.log){
+ row('#train',[r.round,...Object.values(r.scores),r.headlines],true);
+ let box=el('details',$('#updates'));box.open=r.round===1;
+ el('summary',box,'Round '+r.round+' · '+r.selection.eligible+' eligible boards');
+ el('p',box,r.largest_change);
+ el('small',box,r.not_reached+' unreached clues');
+ for(let [k,[a,b]] of Object.entries(r.rate_before_after))el('div',box,k.replaceAll('_fan','').replaceAll('_',' ').replaceAll('/',' · ')+'  '+Math.round(a*100)+'% → '+Math.round(b*100)+'%');
+}
+function draw(){
+ const index=picker.selectedIndex,p=data.puzzles[index], saved=saves[index], selection=data.comparison.days[index].selection;
+ const choices=selection.choices,boxes={},buttons={},letters=p.grid.join('');
+ let active;
+ for(let k of ['board','clues','sources','moves'])$('#'+k).replaceChildren();
+ $('#pred tbody').replaceChildren();$('#status').textContent='Type to fill';
+ const path=w=>Array.from(w.answer,(_,i)=>(w.row-1)*9+w.col-1+i*(w.direction==='down'?9:1));
+ function choose(w,pos){
+  active=w;$('#active').textContent=w.id+'   '+w.clue+' ('+w.answer.length+')';
+  for(let [k,x] of Object.entries(boxes))x.parentNode.classList.toggle('hot',path(w).includes(+k));
+  for(let key in buttons)press(buttons[key],key===w.id);
+  if(pos!=null){boxes[pos].focus();boxes[pos].select()}
+ }
+ Array.from(letters).forEach((ch,i)=>{
+   if(ch==='#'){el('div',$('#board'));return}
+   const l=el('label',$('#board')),x=boxes[i]=el('input',l),cross=p.words.filter(w=>path(w).includes(i));
+   x.value=saved[i]||'';x.maxLength=1;x.autocomplete='off';x.spellcheck=false;
+   x.setAttribute('aria-label','Row '+(Math.floor(i/9)+1)+' column '+(i%9+1));
+   const start=cross.find(w=>path(w)[0]===i);if(start)el('span',l,start.id.slice(0,-1));
+   let repeat=false;
+   x.onpointerdown=()=>{repeat=document.activeElement===x};
+   x.onfocus=()=>{if(!cross.includes(active))choose(cross[0]);x.select()};
+   x.onclick=()=>{if(repeat&&cross.length>1)choose(cross.find(w=>w!==active));x.select()};
+   x.oninput=()=>{saved[i]=x.value=x.value.toUpperCase().replace(/[^A-Z]/g,'');l.classList.remove('wrong');
+     $('#status').textContent=Object.values(saved).filter(Boolean).length+' / '+Object.keys(boxes).length+' letters';
+     const a=path(active);if(x.value)boxes[a.slice(a.indexOf(i)+1).find(k=>!boxes[k].value)]?.focus()};
+   x.onkeydown=e=>{
+     const a=path(active);
+     if(e.key==='Backspace'&&!x.value){e.preventDefault();boxes[a[a.indexOf(i)-1]]?.focus()}
+     if(e.key==='Enter'&&cross.length>1)choose(cross.find(w=>w!==active));
+     const step={ArrowLeft:-1,ArrowRight:1,ArrowDown:9,ArrowUp:-9}[e.key];
+     if(step){e.preventDefault();if(Math.abs(step)===9||Math.floor(i/9)===Math.floor((i+step)/9))boxes[i+step]?.focus()}
+   };
+ });
+ for(let w of p.words){
+   let btn=buttons[w.id]=el('button',$('#clues'));el('b',btn,w.id);el('span',btn,w.clue+' ('+w.answer.length+')');
+   btn.onclick=()=>choose(w,path(w).find(k=>!boxes[k].value)??path(w)[0]);
+   let a=el('a',el('p',$('#sources')),w.id+' · '+w.answer+' — '+w.source.title);
+   a.href=w.source.url;a.target='_blank';a.rel='noopener';
+ }
+ choose(p.words[0]);
+ $('#check').onclick=()=>{
+  for(let [k,x] of Object.entries(boxes))x.parentNode.classList.toggle('wrong',!!x.value&&x.value!==letters[k]);
+  let n=p.words.filter(w=>path(w).every(i=>boxes[i].value===letters[i])).length;
+  $('#status').textContent=n===8?'8 / 8 · Solved!':n+' / 8 solved';
+ };
+ $('#reset').onclick=()=>{saves[index]={};draw()};
+ $('#trial').textContent=day(p.news_date)+' · '+selection.candidates+' candidates';
+ $('#choice').textContent='The editor picked board '+choices.learned.board_id+' of '+selection.eligible+' with '+choices.learned.headlines+' headline clues. Neutral picked board '+choices.neutral.board_id+' and fixed five picked board '+choices.fixed.board_id+'.';
+ p.plays.forEach((r,i)=>{
+   let f=choices.learned.forecast[r.persona];
+   row('#pred',[fans[i],f.solves.toFixed(1),r.words_solved,r.gave_up?'Yes':'No']);
+   let box=el('details',$('#moves'));box.open=i===0;
+   el('summary',box,fans[i]+' · '+r.words_solved+'/8'+(r.gave_up?' · quit':''));
+   let streak=0;
+   for(let move of r.attempts){
+     let hit=move.guess===p.words.find(w=>w.id===move.word).answer;
+     streak=hit?0:streak+1;
+     el('div',box,move.word+'   '+(move.guess||'Pass')+(hit?'  ✓':'  ×  · streak '+streak)).style.color=hit?'var(--green)':'var(--rust)';
+   }
+ });
+}
+picker.onchange=draw;tab(0);draw();
+</script></html>
